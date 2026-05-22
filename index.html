@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div id="contenedor-animacion"></div>
+
+<audio id="musica" src="vivo.mp3" loop></audio>
+
+<main class="tarjeta-romantica">
+    <h1 class="titulo-principal">Felices 22 Meses Mi Amor!!</h1>
+
+    <img src="nosotros.jpeg" alt="Nosotros" class="foto-pareja">
+
+    <p class="texto-emocional">
+        Gracias por estos 22 meses a tu lado. Eres la mejor persona que he conocido y no me cansaré de decirtelo. Te amo, no solo por lo linda que eres, también por tus acciones y las cosas que te hacen ser tú.
+    </p>
+
+    <button id="boton-sorpresa" onclick="mostrarMensajeOculto()">Apretame</button>
+
+    <div id="mensaje-oculto" style="display: none;">
+        <p class="texto-sorpresa">Feliz Aniversario Mi Valecita💓</p>
+    </div>
+</main>
+
+<script>
+
+    const contenedor = document.getElementById('contenedor-animacion');
+    const simbolos = ['♥', '🌸', '❤️', '🌹', '✨'];
+
+    function crearElementoFlotante() {
+        if (!contenedor) return;
+        const elemento = document.createElement('div');
+        elemento.classList.add('elemento-flotante');
+        elemento.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+        elemento.style.left = Math.random() * 100 + 'vw';
+
+        const tamano = Math.random() * 20 + 15;
+        elemento.style.fontSize = tamano + 'px';
+
+        const duracion = Math.random() * 4 + 4;
+        elemento.style.animationDuration = duracion + 's';
+
+        contenedor.appendChild(elemento);
+
+        setTimeout(() => {
+            elemento.remove();
+        }, duracion * 1000);
+    }
+
+    setInterval(crearElementoFlotante, 400);
+
+
+    function mostrarMensajeOculto() {
+        const mensaje = document.getElementById('mensaje-oculto');
+        const boton = document.getElementById('boton-sorpresa');
+        const musica = document.getElementById('musica');
+
+        if (mensaje) {
+            mensaje.style.display = 'block';
+        }
+
+        if (boton) {
+            boton.innerText = 'Te amo mucho';
+        }
+
+        if (musica) {
+            musica.play().catch(error => {
+                alert("Haz clic de nuevo en la pantalla para activar la música.");
+                console.log("Error de reproducción: ", error);
+            });
+        }
+    }
+</script>
+</body>
+</html>
